@@ -30,31 +30,50 @@ public class Search {
         return false;
     }
 
-//    public static int binarySearch(int[] arr, int target) {
-//        int left = 0;
-//        int size = arr.length;
-//        int right = size;
-//        for (int i = 0; i < size; i++) {
-//            int min = (left + right) / 2;
-//            if (arr[i] == target) {
-//                return i;
-//            } else if (arr[i] < target) {
-//                left = min + 1;
-//            } else right = min - 1;
-//        }
-//        return -1;
-//    }
-
-    // Binary search with recursion
-    public static int binarySearchRecursion(int[] arr, int target, int left, int right) {
+    public static int binarySearch(int[] arr, int target) {
+        int left = 0;
         int size = arr.length;
-        int min = (left + right) / 2;
-        if (min == target) {
-            return min;
-        } else if (arr[min] < target) {
-            binarySearchRecursion(arr, target, left + 1, right);
+        int right = size - 1;
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            if(arr[mid] == target){
+                return arr[mid];
+            } else if (arr[mid] < target) {
+                left = mid + 1;
+            } else right = mid - 1;
+
+        }
+        return -1;
+    }
+
+    // Binary search with recursion(added this code(trying recursion))
+    public static int binarySearchRecursion(int[] arr, int target, int left, int right) {
+
+        if(left > right) return -1;
+
+        int mid = (left + right) / 2;
+
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            return binarySearchRecursion(arr, target, mid + 1, right);
         } else {
-            binarySearchRecursion(arr, target, left, right - 1);
+            return binarySearchRecursion(arr, target, left, mid - 1);
+        }
+    }
+
+    // finding first occurance of 7(an attempt)
+    public static int firstOccurenceOfSeven(int[] arr, int occuranceValue) {
+        int left = 0;
+        int size = arr.length;
+        int right = size;
+        for (int i = 0; i < size; i++) {
+            int min = (left + right) / 2;
+            if (arr[i] == occuranceValue) {
+                return arr[i];
+            }
+            return i;
         }
         return -1;
     }
